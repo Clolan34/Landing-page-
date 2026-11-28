@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <!-- EDIT: Update the page title and description when rebranding. -->
+  <title>Arc Lounge Chair — Forma Seating Studio</title>
+  <meta name="description" content="Explore the Arc Lounge Chair, check its dimensions and materials, and ask the studio a question before ordering.">
+  <meta name="theme-color" content="#fbfaf6">
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="assets/fonts/display.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="config.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#piece">Skip to the piece</a>
+  <header class="shell masthead">
+    <a class="wordmark" href="#top" aria-label="Forma home">forma.</a>
+    <nav aria-label="Main navigation"><a href="#piece">The piece</a><a href="#notes">Field notes</a><a href="#questions">Questions</a></nav>
+    <button class="header-action" data-enquire>Ask the studio <span aria-hidden="true">↗</span></button>
+  </header>
+  <main>
+    <!-- EDIT: Introduce the featured product and its main buying decision here. -->
+    <section class="shell hero pair" id="piece" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow accent"><i></i> Forma Seating Studio <span>/</span> Accra</p>
+        <h1 id="hero-title">A good seat<br><em>starts here.</em></h1>
+        <p class="lede">Meet the Arc Lounge Chair. Get to know its fit, finish and feel before you make room for it.</p>
+        <div class="actions"><button class="button" data-enquire>Ask a question <span aria-hidden="true">↗</span></button><a class="text-action" href="#notes">Explore the details <span aria-hidden="true">↓</span></a></div>
+      </div>
+      <figure>
+        <div class="photo"><img src="assets/arc-chair.webp" width="1280" height="1024" alt="Arc lounge chair with moss-green cushions, walnut arms and angled wooden legs."><span class="photo-tag"><i></i> In focus</span></div>
+        <figcaption><span>Fig. 01 <b>/</b> Arc Lounge Chair</span><span>Walnut · Moss</span></figcaption>
+      </figure>
+    </section>
+    <section id="notes" class="notes" aria-labelledby="notes-title"><div class="shell pair section-inner">
+      <div><p class="eyebrow accent">01 <span>/</span> Field notes</p><h2 id="notes-title">Know your piece.</h2><p class="intro">Start with the details that matter to your space.</p></div>
+      <div>
+        <!-- EDIT: Each tab points to a matching detail panel. All panels are visible without JavaScript. -->
+        <div class="tabs" aria-label="Product details" hidden>
+          <button id="tab-fit" aria-controls="fit">Dimensions</button><button id="tab-material" aria-controls="material">Materials</button><button id="tab-delivery" aria-controls="delivery">Delivery</button>
+        </div>
+        <section class="panel" id="fit"><h3>Will it fit my space?</h3>
+          <dl class="specs"><div><dt>Width</dt><dd>72 cm</dd></div><div><dt>Depth</dt><dd>80 cm</dd></div><div><dt>Height</dt><dd>76 cm</dd></div></dl>
+        </section>
+        <section class="panel" id="material"><h3>What does it feel like?</h3><p>A solid walnut frame gives the chair its shape. Moss-coloured woven cushions add texture to the seat and back.</p><button class="inline-action" data-enquire data-topic="Materials and finishes">Ask about fabric options</button></section>
+        <section class="panel" id="delivery"><h3>Can it come to my door?</h3><p>Share your town or Accra neighbourhood. The studio can confirm the delivery area, fee and estimated lead time before you order.</p><button class="inline-action" data-enquire data-topic="Delivery">Check delivery to my area</button></section>
+      </div>
+    </div></section>
+    <section class="shell pair questions" id="questions" aria-labelledby="faq-title">
+      <div><p class="eyebrow accent">02 <span>/</span> Common questions</p><h2 id="faq-title">Before you decide.</h2></div>
+      <!-- EDIT: Replace these with questions customers actually ask this business. -->
+      <div class="faq-list">
+        <details><summary>Can I choose a different fabric?</summary><p>Ask the studio which fabrics are available for this frame. Mention the colour you have in mind and request a swatch before confirming your choice.</p></details>
+        <details><summary>How do I request a quote?</summary><p>Include the finish, number of chairs and delivery area in your enquiry. The studio can then quote for the chair and delivery together.</p><button class="inline-action" data-enquire data-topic="Price and quote">Prepare a quote enquiry</button></details>
+        <details><summary>Can I see the chair before ordering?</summary><p>Ask whether a viewing is available and which finishes you can see in person. Confirm a time and location before travelling.</p></details>
+        <details><summary>What should I check before delivery?</summary><p>Measure your narrowest doorway, any stair turns and the space where the chair will sit. Share these measurements so the studio can check access with you.</p></details>
+      </div>
+    </section>
+    <section class="shell" aria-labelledby="ask-title"><div class="contact-band"><div><p class="eyebrow">The studio desk</p><h2 id="ask-title">Still have a question?</h2></div><button class="button light" data-enquire>Ask a question <span aria-hidden="true">↗</span></button></div></section>
+    <noscript><p class="shell">Enable JavaScript to prepare an enquiry.</p></noscript>
+  </main>
+  <footer class="shell"><a class="wordmark" href="#top" aria-label="Forma, back to top">forma.</a><span>Accra, Ghana</span></footer>
+  <dialog id="enquiry" aria-labelledby="enquiry-title">
+    <div class="dialog-head"><p class="eyebrow accent">The studio desk</p><button id="close-dialog" type="button" aria-label="Close enquiry">×</button></div>
+    <h2 id="enquiry-title">Ask the studio.</h2>
+    <form id="enquiry-form">
+      <p id="contact-hint" class="form-note"></p>
+      <label for="subject">What would you like to know?</label>
+      <select id="subject"><option>General question</option><option>Dimensions and fit</option><option>Materials and finishes</option><option>Price and quote</option><option>Delivery</option></select>
+      <label for="message">Your question</label><textarea id="message" rows="4" maxlength="1200" required placeholder="Will the chair fit through a 78 cm doorway?"></textarea>
+      <button class="button" id="prepare" type="submit">Prepare enquiry</button>
+    </form>
+    <div id="draft-panel" hidden><label for="draft">Your enquiry</label><textarea id="draft" rows="6" readonly></textarea><div class="draft-actions"><a class="button" id="handoff" hidden target="_blank" rel="noopener noreferrer">Open WhatsApp</a><button class="button" id="copy" type="button">Copy enquiry</button><button class="inline-action" id="edit" type="button">Edit question</button></div><p role="status" id="feedback"></p></div>
+  </dialog>
+</body>
+</html>
