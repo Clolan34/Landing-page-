@@ -1,13 +1,39 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sena Curl Room | Appointment booking</title><meta name="description" content="Pick your treatment and preferred day for a one-to-one natural hair appointment."><link rel="stylesheet" href="style.css"><script defer src="config.js"></script><script defer src="script.js"></script></head>
 <body class="arch"><a class="skip" href="#main">Skip to content</a>
-<header><a class="brand-wrap" href="#main"><span class="mark" aria-hidden="true"></span><span class="brand">Sena Curl Room</span></a><nav class="topnav" aria-label="Main navigation"><a href="#details">Explore</a><a href="#action">Book</a></nav></header>
-<main id="main"><!-- EDIT brand story and hero artwork here. -->
-<section class="hero"><div class="hero-text"><p class="eyebrow">Natural hair studio · Accra</p><h1>Time for your curls.</h1><p>Pick your treatment and preferred day for a one-to-one natural hair appointment.</p><a class="button" href="#action">Choose my treatment</a></div><figure><div class="visual"><img src="assets/studio.webp" width="508" height="508" alt="Side profile of a woman with defined natural curls"></div><figcaption class="cap">Texture in focus · The curl studio</figcaption></figure></section>
-<!-- EDIT the services, product details or examples below. -->
-<section class="section" id="details"><h2>The treatment menu</h2><div class="cards"><article class="card"><h3>Wash &amp; define</h3><p>60 minutes · GH₵180. A cleanse, conditioning treatment and curl definition.</p><button type="button" data-pick="Wash &amp; define">Choose wash &amp; define</button></article><article class="card"><h3>Twist session</h3><p>90 minutes · GH₵240. A twist set with a finish suited to your texture.</p><button type="button" data-pick="Twist session">Choose twist session</button></article><article class="card"><h3>Curl consultation</h3><p>30 minutes · GH₵80. Talk through your routine and leave with a care plan.</p><button type="button" data-pick="Curl consultation">Choose curl consultation</button></article></div></section>
-<section class="action" id="action"><div><h2>Request an appointment</h2><p>Tell the studio your preferred day. Your stylist will confirm availability.</p><p class="note" id="mode-note"></p></div><div>
-<form id="action-form" data-flow="02" data-intent="Request an appointment" onsubmit="return false">
-<label>Treatment <select name="Treatment"><option>Wash &amp; define</option><option>Twist session</option><option>Curl consultation</option></select></label><label>Preferred date <input type="date" name="Preferred date"  required placeholder=""></label><label>Preferred time <select name="Preferred time"><option>Morning</option><option>Afternoon</option></select></label><label>Your name <input type="text" name="Your name"  required placeholder="First name"></label><button type="submit">Prepare booking request</button></form><noscript>Enable JavaScript to use this form.</noscript><p id="status" role="status"></p><div id="result" class="result" tabindex="-1" aria-live="polite" hidden></div></div></section>
+<header><a class="brand-wrap" href="#main"><img id="salon-logo" hidden alt="" width="40" height="40"><span class="mark" aria-hidden="true"></span><span class="brand">Sena Curl Room</span></a><nav class="topnav" aria-label="Main navigation"><a href="#details">Explore</a><a href="#action">Book</a></nav></header>
+<main id="main"><!-- Edit the salon content in config.js. -->
+<section class="hero"><div class="hero-text"><p class="eyebrow">Natural hair studio · Accra</p><h1>Time for your curls.</h1><p>Pick your treatment and preferred day for a one-to-one natural hair appointment.</p><a class="button" href="#details">Choose my treatment</a></div><figure><div class="visual"><img src="assets/studio.webp" width="508" height="508" alt="Side profile of a woman with defined natural curls"></div><figcaption class="cap">Texture in focus · The curl studio</figcaption></figure></section>
+<!-- The service cards and booking choices both come from config.js. -->
+<section class="section" id="details"><h2>The treatment menu</h2><div class="cards" id="services"></div></section>
+<section class="action" id="action" aria-labelledby="booking-title">
+  <div>
+    <h2 id="booking-title">Request an appointment</h2>
+    <p id="booking-help">Choose a treatment and tell us when you’d like to come.</p>
+    <p class="note" id="mode-note"></p>
+    <a class="calendar" id="calendar" hidden>See live availability</a>
+  </div>
+  <div>
+    <form id="booking-form">
+      <label>Treatment
+        <select id="treatment" required>
+        </select>
+      </label>
+      <label>Preferred date <input type="date" id="day" required></label>
+      <fieldset class="times">
+        <legend>Preferred time</legend>
+      </fieldset>
+      <button type="submit" id="continue" disabled>Preview my request</button>
+    </form>
+    <noscript>Enable JavaScript to prepare your booking request.</noscript>
+    <section class="result" id="result" hidden aria-label="Your booking message">
+      <strong>Your booking message</strong>
+      <textarea id="draft" rows="4" readonly aria-label="Booking message"></textarea>
+      <a class="button secondary" id="retry" hidden>Open WhatsApp again</a>
+      <button type="button" class="secondary" id="copy">Copy message</button>
+    </section>
+    <p id="status" role="status"></p>
+  </div>
+</section>
 <div class="faq"><details><summary>Is my preferred time guaranteed?</summary><p>The stylist confirms the exact time after checking the diary.</p></details></div></main>
 <footer><span>Sena Curl Room</span><span class="preview-note">LocalBoost template · Fictional business preview</span></footer></body></html>

@@ -1,16 +1,21 @@
-# Sena Curl Room — Appointment booking
+# Salon booking website | LocalBoost
 
-A standalone LocalBoost customer template. Extract the whole folder and open index.html, or upload this folder to a static web host. No build step.
+## Make a client copy
 
-## Customise this client copy
+1. Extract the ZIP. Duplicate the whole folder and name the copy after your client.
+2. Open **config.js** in a text editor such as VS Code. Change the salon name, location and homepage wording. Save, then open **index.html** in your browser. Refresh the page after each edit.
+3. Under **services**, edit the treatments, durations, prices and descriptions. Copy an entire entry to add another treatment. Separate entries with a comma. The treatment cards, form choices and booking message all use this list.
+4. To change the image, put the new photo in **assets/** and update **photo** and **photoAlt**. For a custom logo, add the file and set **logo**. Adjust the four brand colours under **colours**. Review **footerNote** before publishing.
+5. Under **timeOptions**, enter the time preferences the stylist offers. The first is selected by default. The template is ready to preview with an empty WhatsApp number.
 
-1. In index.html, replace the example brand, headline, service descriptions, image caption, FAQs, title and description. Review all prices, dates, hours and contact details. Keep the field names in sync with any destination.
-2. Set the four colours at the top of style.css and replace the hero photo or poster in index.html. All artwork is bundled. Any photos are AI-generated illustrative images. Replace the footer preview label after the client's sign-off.
-3. In config.js, set the following.
+## Connect a real salon
 
-- **bookingUrl** — Optional HTTPS link to the live booking calendar. If omitted, visitors can request a preferred date via WhatsApp. A request does not reserve a slot.
-- **whatsappNumber** — Enter the seller’s international WhatsApp number as digits only (Ghana starts with 233). Test the recipient before launch. Visitors review and send their own draft.
+Set **whatsappNumber** in config.js to the stylist’s business number including the country code. For a Ghanaian number, replace the initial domestic zero with 233. You may also set **bookingUrl** to the salon’s HTTPS calendar link.
 
-## Test and hand over
+With a connected number, the customer chooses a treatment and a date and taps **Continue to WhatsApp**. The customer presses **Send** in the stylist’s chat. The stylist replies to confirm availability. A blank number leaves the site in demo mode with a copyable message. No booking data is stored by the template.
 
-Try the full visitor journey on a phone. Confirm submission, payment, directions, discount or message delivery with the business as applicable. Blank live settings show a demo or draft. Private data is not stored by the template itself.
+## Publish
+
+Upload the contents of this folder together to a static host. Open the published page on a phone and check the WhatsApp recipient before sharing it with customers. No build or paid software is required.
+
+For layout changes, edit **style.css**. For structural changes, edit **index.html**. Everyday client changes only need **config.js**.
