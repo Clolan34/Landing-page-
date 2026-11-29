@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Quote list | Yard Supply Co.</title>
+  <meta name="description" content="Browse building supplies and prepare an itemised quote request for delivery or collection.">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="config.js"></script>
+  <script defer src="site.js"></script>
+</head>
+<body data-page="quote">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap head-inner">
+  <a class="logo" href="index.html" aria-label="Home"><i aria-hidden="true"></i><span data-brand>Yard Supply Co.</span></a>
+  <nav aria-label="Site navigation"><a href="catalogue.html">Catalogue</a>
+<a href="delivery.html">Delivery</a>
+<a href="quote.html" aria-current="page">Quote list <b class="count" data-count>0</b></a></nav>
+</div></header>
+<main id="main" class="wrap">
+<section class="page-intro"><div class="kicker"><i></i> Trade desk</div><h1>Your quote list<span>.</span></h1><p>Check each unit and quantity, then prepare a single message for the supplier.</p></section>
+<div class="quote-grid">
+  <section class="panel"><h2>Materials</h2><div id="cart-items"></div><a class="text-link" href="catalogue.html">Browse catalogue</a></section>
+  <section class="panel form-panel"><h2>Request details</h2>
+    <form id="request">
+      <label>Your name<input name="buyer" autocomplete="name" maxlength="80" required></label>
+      <label>Fulfilment<select name="method"><option>Delivery</option><option>Collection</option></select></label>
+      <label id="place-label">Delivery location<input name="place" placeholder="e.g. Madina, near the market" maxlength="180" required></label>
+      <label>Additional notes (optional)<textarea name="notes" rows="3" maxlength="500" placeholder="Site access, preferred date or finish"></textarea></label>
+      <button class="btn" type="submit">Prepare request</button>
+    </form>
+    <p id="status" role="status"></p>
+    <div id="draft" hidden><label>Message preview<textarea id="message" rows="8" readonly></textarea></label>
+    <div class="actions"><button class="outline" id="copy" type="button">Copy message</button><a class="btn" target="_blank" rel="noopener noreferrer" id="whatsapp" hidden>Open WhatsApp</a></div></div>
+  </section>
+</div>
+</main>
+<noscript><p class="wrap">Enable JavaScript to browse materials and prepare a quote.</p></noscript>
+<footer><div class="wrap foot"><span><strong data-brand>Yard Supply Co.</strong> · <span data-location>Accra, Ghana</span></span><span>LocalBoost template · Fictional supplier</span></div></footer>
+</body></html>

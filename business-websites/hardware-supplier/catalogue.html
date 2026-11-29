@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Catalogue | Yard Supply Co.</title>
+  <meta name="description" content="Browse building supplies and prepare an itemised quote request for delivery or collection.">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="config.js"></script>
+  <script defer src="site.js"></script>
+</head>
+<body data-page="catalogue">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap head-inner">
+  <a class="logo" href="index.html" aria-label="Home"><i aria-hidden="true"></i><span data-brand>Yard Supply Co.</span></a>
+  <nav aria-label="Site navigation"><a href="catalogue.html" aria-current="page">Catalogue</a>
+<a href="delivery.html">Delivery</a>
+<a href="quote.html">Quote list <b class="count" data-count>0</b></a></nav>
+</div></header>
+<main id="main" class="wrap">
+<section class="page-intro"><div class="kicker"><i></i> Materials directory</div><h1>The catalogue<span>.</span></h1><p>Choose a trade, check the pack size and add the quantity you need. The supplier confirms pricing and stock with your quote.</p></section>
+<section aria-label="Product catalogue">
+<div class="tools">
+  <label>Search materials<input type="search" id="search" placeholder="Try cement, 50 mm or a stock code"></label>
+  <label>Department<select id="department"><option value="">All departments</option></select></label>
+</div>
+<div class="list-head"><span id="matches" role="status"></span><a href="quote.html">View quote list <b class="count" data-count>0</b></a></div>
+<div id="products" class="product-grid"></div>
+<p id="feedback" class="feedback" role="status"></p>
+</section>
+</main>
+<noscript><p class="wrap">Enable JavaScript to browse materials and prepare a quote.</p></noscript>
+<footer><div class="wrap foot"><span><strong data-brand>Yard Supply Co.</strong> · <span data-location>Accra, Ghana</span></span><span>LocalBoost template · Fictional supplier</span></div></footer>
+</body></html>
