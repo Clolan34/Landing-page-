@@ -52,7 +52,7 @@ for (const service of services) {
   const name = document.createElement('h3');
   name.textContent = service.name;
   const info = document.createElement('p');
-  info.textContent = [[service.duration, service.price].filter(Boolean).join(' · '), service.description]
+  info.textContent = [[service.minutes + ' minutes', service.price].filter(Boolean).join(' · '), service.description]
     .filter(Boolean).join('. ');
   const choose = document.createElement('button');
   choose.type = 'button';
@@ -62,100 +62,120 @@ for (const service of services) {
   document.querySelector('#services').append(card);
   treatment.add(new Option(service.name, service.name));
 }
-const periods = (settings.timeOptions || []).filter(Boolean);
-if (!periods.length) periods.push('Any time');
-periods.forEach((period, index) => {
-  const label = document.createElement('label');
-  const radio = document.createElement('input');
-  radio.type = 'radio';
-  radio.name = 'time';
-  radio.value = period;
-  radio.checked = index === 0;
-  label.append(radio, document.createTextNode(' ' + period));
-  document.querySelector('.times').append(label);
-});
 
-function today() {
-  const now = new Date();
-  return [now.getFullYear(), String(now.getMonth() + 1).padStart(2, '0'),
-    String(now.getDate()).padStart(2, '0')].join('-');
-}
+const slot = document.querySelector('#slot');
+const availability = document.querySelector('#availability');
+const customer = document.querySelector('#customer');
+const phone = document.querySelector('#phone');
+let fetchVersion = 0;
+let sending = false;
+let saved = false;
+let attempt = null;
 
-function clearDraft() {
+function clearReceipt() {
+  if (sending) return;
+  saved = false;
+  attempt = null;
   result.hidden = true;
-  retry.hidden = true;
-  retry.removeAttribute('href');
   draft.value = '';
+  retry.hidden = true;
   statusLine.textContent = '';
+  submit.textContent = 'Reserve appointment';
   copy.textContent = 'Copy message';
+  submit.disabled = !slot.value;
+}
+function resetSlots(text) {
+  slot.replaceChildren(new Option(text, ''));
+  slot.disabled = true;
+  submit.disabled = true;
+}
+async function loadSlots() {
+  const version = ++fetchVersion;
+  resetSlots('Select a time');
+  availability.textContent = '';
+  if (!day.value || !day.validity.valid || !treatment.value) return;
+  availability.textContent = 'Checking availability…';
+  const query = new URLSearchParams({day:day.value, service:treatment.value});
+  try {
+    const response = await fetch('/api/slots?' + query, {cache:'no-store'});
+    if (!response.ok) throw new Error();
+    const data = await response.json();
+    if (version !== fetchVersion) return;
+    for (const time of data.times) slot.add(new Option(time, time));
+    slot.disabled = !data.times.length;
+    availability.textContent = data.times.length ? 'Choose a start time.' : 'No times available. Please choose another day.';
+  } catch {
+    if (version === fetchVersion) availability.textContent = 'Availability could not be loaded. Recheck the date or refresh the page.';
+  }
 }
 
-day.min = today();
-submit.disabled = !services.length;
-submit.textContent = connected ? 'Continue to WhatsApp' : 'Preview my request';
-document.querySelector('#mode-note').textContent = connected
-  ? 'Tap Send in WhatsApp. Your stylist will reply in the same chat to confirm a time.'
-  : 'Demo mode. Preview your message here. A connected salon receives it when you tap Send in WhatsApp.';
-
-if (!services.length) document.querySelector('#mode-note').textContent = 'The salon’s treatment menu will be available here soon.';
-
-try {
-  const url = new URL(settings.bookingUrl);
-  if (url.protocol === 'https:') {
-    const calendar = document.querySelector('#calendar');
-    calendar.href = url.href;
-    calendar.hidden = false;
-  }
-} catch { /* A calendar link is optional. */ }
-
-form.addEventListener('input', clearDraft);
+day.min = new Date().toISOString().slice(0,10);
+document.querySelector('#mode-note').textContent = 'Times are shown in Ghana time. The salon can use your number to contact you about this appointment.';
+form.addEventListener('input', clearReceipt);
+for (const field of [day,treatment]) field.addEventListener('change', loadSlots);
+slot.addEventListener('change', () => { submit.disabled = !slot.value || sending || saved; });
 for (const button of document.querySelectorAll('[data-pick]')) {
   button.addEventListener('click', () => {
+    if (sending) return;
     treatment.value = button.dataset.pick;
-    clearDraft();
+    clearReceipt();
+    loadSlots();
     document.querySelector('#action').scrollIntoView();
-    day.focus({preventScroll: true});
+    day.focus({preventScroll:true});
   });
 }
 
-form.addEventListener('submit', event => {
+form.addEventListener('submit', async event => {
   event.preventDefault();
-  day.min = today();
-  if (!form.reportValidity()) return;
-  const [year, month, date] = day.value.split('-').map(Number);
-  const displayDay = new Intl.DateTimeFormat('en-GH', {dateStyle: 'full'})
-    .format(new Date(year, month - 1, date, 12));
-  const time = form.querySelector('[name="time"]:checked').value;
-  const message = [
-    'Hi ' + studio + '! I’d like to request an appointment.',
-    'Treatment: ' + treatment.value,
-    'Preferred date: ' + displayDay,
-    'Preferred time: ' + time,
-    'Could you confirm an available time?'
-  ].join('\n');
-  draft.value = message;
-  copy.textContent = 'Copy message';
-  result.hidden = false;
-
-  if (connected) {
-    const url = 'https://wa.me/' + number + '?text=' + encodeURIComponent(message);
-    retry.href = url;
-    retry.hidden = false;
-    statusLine.textContent = 'Tap Send in WhatsApp so your stylist receives the request.';
-    window.location.assign(url);
-  } else {
-    statusLine.textContent = 'Preview only. No appointment has been requested.';
-    draft.focus();
+  if (sending || saved || !slot.value || !form.reportValidity()) return;
+  if (!customer.value.trim() || !/^\+?[\d ()-]{7,24}$/.test(phone.value.trim()) ||
+      !/^\d{7,15}$/.test(phone.value.replace(/\D/g,''))) {
+    statusLine.textContent = 'Enter your name and a valid contact number.'; return;
   }
-});
-
-copy.addEventListener('click', async () => {
+  const details = {service:treatment.value, day:day.value, time:slot.value, customer:customer.value.trim(),phone:phone.value.trim()};
+  const signature = JSON.stringify(details);
+  if (attempt?.signature !== signature) attempt = {signature, reference:crypto.randomUUID()};
+  const reference = attempt.reference;
+  sending = true;
+  const controls = Array.from(form.elements);
+  controls.forEach(control => { control.disabled = true; });
+  submit.textContent = 'Reserving…';
+  let conflict = false;
   try {
-    await navigator.clipboard.writeText(draft.value);
-    copy.textContent = 'Copied';
-  } catch {
+    const response = await fetch('/api/bookings',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({...details, reference})});
+    const data = await response.json();
+    if (!response.ok) {
+      conflict = response.status === 409;
+      throw new Error(data.error || 'Please try again.');
+    }
+    saved = true;
+    const text = [studio, 'Booking reference: ' + data.reference, details.service,
+      details.day + ' at ' + details.time + ' (Ghana time)', 'Name: ' + details.customer].join('\n');
+    draft.value = text;
+    if (connected) {
+      retry.href = 'https://wa.me/' + number + '?text=' + encodeURIComponent(text);
+      retry.hidden = false;
+    }
+    result.hidden = false;
+    statusLine.textContent = 'Your appointment is reserved. Keep your booking reference.';
     draft.focus();
-    draft.select();
-    statusLine.textContent = 'Message selected. Use Copy on your device.';
+  } catch (error) {
+    statusLine.textContent = error instanceof TypeError || error instanceof SyntaxError
+      ? 'Confirmation could not be retrieved. Retry with the same details.' : error.message;
+  } finally {
+    sending = false;
+    controls.forEach(control => { control.disabled = false; });
+    submit.textContent = saved ? 'Appointment reserved' : 'Reserve appointment';
+    submit.disabled = saved;
+    if (conflict) await loadSlots();
   }
 });
+copy.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(draft.value); copy.textContent = 'Copied'; }
+  catch { draft.focus(); draft.select(); statusLine.textContent = 'Message selected. Use Copy on your device.'; }
+});
+if (location.protocol === 'file:') {
+  document.querySelector('#mode-note').textContent = 'Offline design preview. Open the hosted website to see live times and book.';
+  form.hidden = true;
+}

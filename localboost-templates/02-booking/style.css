@@ -23,3 +23,12 @@
 .action .times input { min-height: 0; width: 1rem; height: 1rem; accent-color: var(--accent); }
 .action .times label:has(:checked) { background: var(--accent); color: white; }
 #continue { width: 100%; }
+
+.staff { padding-block: 2rem; }
+.staff h1 { font: 500 clamp(2.6rem,6vw,5rem)/1 Georgia,serif; margin: .6rem 0 1rem; }
+.staff-controls { display: flex; gap: .65rem; align-items: end; flex-wrap: wrap; margin: 1.5rem 0; }
+.staff-controls label { display: grid; gap: .3rem; }
+.staff-controls input { font: inherit; min-height: 46px; padding: .4rem; }
+.staff-card { border-top: 1px solid var(--ink); padding: 1.2rem 0; display: grid; gap: .35rem; }
+.staff-card h2 { font-size: 1.4rem; }
+.staff-card small { overflow-wrap: anywhere; }

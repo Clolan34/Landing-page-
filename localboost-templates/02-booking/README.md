@@ -1,21 +1,15 @@
-# Salon booking website | LocalBoost
+# Salon booking website and staff inbox
 
-## Make a client copy
+Edit **config.js** to change salon branding, treatments, prices, hours and opening days. Each service has a numeric **minutes** value, in multiples of 15. Use 24-hour clock times and weekday numbers (Sunday = 0). The schedule uses Ghana time, with a single stylist. A customer can reserve a start only when the whole treatment fits before closing.
 
-1. Extract the ZIP. Duplicate the whole folder and name the copy after your client.
-2. Open **config.js** in a text editor such as VS Code. Change the salon name, location and homepage wording. Save, then open **index.html** in your browser. Refresh the page after each edit.
-3. Under **services**, edit the treatments, durations, prices and descriptions. Copy an entire entry to add another treatment. Separate entries with a comma. The treatment cards, form choices and booking message all use this list.
-4. To change the image, put the new photo in **assets/** and update **photo** and **photoAlt**. For a custom logo, add the file and set **logo**. Adjust the four brand colours under **colours**. Review **footerNote** before publishing.
-5. Under **timeOptions**, enter the time preferences the stylist offers. The first is selected by default. The template is ready to preview with an empty WhatsApp number.
+## Customer and staff use
 
-## Connect a real salon
+Customers choose a treatment, day and available start time, then enter a name and contact number. A successful submission returns a reference and immediately reserves the full duration. Optional WhatsApp follow-up does not create a second reservation. Staff open **/admin**, sign in with their authorised account, and view upcoming bookings or filter by date. Previous WhatsApp messages and outside bookings are not imported.
 
-Set **whatsappNumber** in config.js to the stylist’s business number including the country code. For a Ghanaian number, replace the initial domestic zero with 233. You may also set **bookingUrl** to the salon’s HTTPS calendar link.
+## Hosting this client copy
 
-With a connected number, the customer chooses a treatment and a date and taps **Continue to WhatsApp**. The customer presses **Send** in the stylist’s chat. The stylist replies to confirm availability. A blank number leaves the site in demo mode with a copyable message. No booking data is stored by the template.
+The hosted version uses a Sites Worker, its own D1 database and verified Sites sign-in. For each client, create a **separate Site and database**. In its hosting manifest set the D1 binding to **DB** and omit static mode. Configure the server-side variable **BOOKINGS_ADMIN_EMAIL** with the stylist’s verified ChatGPT account email. Keep customer data and staff configuration out of this folder.
 
-## Publish
+Copy these files to the Site source root, retain its own project identity, run **node server/build.mjs** and publish the resulting Worker with the **drizzle/** migrations. The only dependencies are Node for packaging and the platform bindings for hosting. Keep migrations in version control. When moving to another hosting provider, replace the Sites identity integration with that provider’s verified authentication before enabling the admin route. Never trust identity headers from a public client.
 
-Upload the contents of this folder together to a static host. Open the published page on a phone and check the WhatsApp recipient before sharing it with customers. No build or paid software is required.
-
-For layout changes, edit **style.css**. For structural changes, edit **index.html**. Everyday client changes only need **config.js**.
+Open index.html directly for an offline visual preview. Live appointments need the hosted backend. For a customer launch, review the Site audience, public booking controls and the client’s schedule. The original demo is private to its owner.

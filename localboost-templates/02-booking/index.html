@@ -20,20 +20,23 @@
         </select>
       </label>
       <label>Preferred date <input type="date" id="day" required></label>
-      <fieldset class="times">
-        <legend>Preferred time</legend>
-      </fieldset>
-      <button type="submit" id="continue" disabled>Preview my request</button>
+      <label>Available start time (Ghana time)
+        <select id="slot" required disabled><option value="">Choose a date first</option></select>
+      </label>
+      <span id="availability" role="status"></span>
+      <label>Your name<input id="customer" autocomplete="name" maxlength="80" required></label>
+      <label>Contact number<input id="phone" type="tel" autocomplete="tel" maxlength="24" required></label>
+      <button type="submit" id="continue" disabled>Reserve appointment</button>
     </form>
     <noscript>Enable JavaScript to prepare your booking request.</noscript>
     <section class="result" id="result" hidden aria-label="Your booking message">
-      <strong>Your booking message</strong>
+      <strong id="receipt">Appointment reserved</strong>
       <textarea id="draft" rows="4" readonly aria-label="Booking message"></textarea>
-      <a class="button secondary" id="retry" hidden>Open WhatsApp again</a>
+      <a class="button secondary" id="retry" hidden>Message the salon on WhatsApp</a>
       <button type="button" class="secondary" id="copy">Copy message</button>
     </section>
     <p id="status" role="status"></p>
   </div>
 </section>
 <div class="faq"><details><summary>Is my preferred time guaranteed?</summary><p>The stylist confirms the exact time after checking the diary.</p></details></div></main>
-<footer><span>Sena Curl Room</span><span class="preview-note">LocalBoost template · Fictional business preview</span></footer></body></html>
+<footer><span>Sena Curl Room</span><a href="/admin">Staff bookings</a><span class="preview-note">LocalBoost template · Fictional business preview</span></footer></body></html>
